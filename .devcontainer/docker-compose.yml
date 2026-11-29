@@ -1,0 +1,36 @@
+services:
+  app:
+    # Check https://mcr.microsoft.com/v2/devcontainers/go/tags/list for current tags
+    image: mcr.microsoft.com/devcontainers/go:1-bookworm
+    command: sleep infinity
+    volumes:
+      - ..:/workspaces/studiohub:cached
+      # Named volumes keep these fast on Windows and macOS
+      - go-pkg:/go/pkg
+      - web-node-modules:/workspaces/studiohub/web/node_modules
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgres://studiohub:devpassword@db:5432/studiohub?sslmode=disable
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: studiohub
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: studiohub
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U studiohub -d studiohub"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  go-pkg:
+  web-node-modules:
+  db-data:

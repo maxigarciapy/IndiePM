@@ -1,0 +1,33 @@
+{
+  "name": "StudioHub",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/studiohub",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh",
+  "forwardPorts": [5173, 8080, 5432],
+  "portsAttributes": {
+    "5173": { "label": "Web (Vite dev server)", "onAutoForward": "openBrowser" },
+    "8080": { "label": "Go API" },
+    "5432": { "label": "Postgres" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "golang.go",
+        "EditorConfig.EditorConfig",
+        "ms-azuretools.vscode-docker"
+      ],
+      "settings": {
+        "editor.formatOnSave": true,
+        "files.eol": "\n",
+        "go.toolsManagement.autoUpdate": false,
+        "[go]": { "editor.defaultFormatter": "golang.go" }
+      }
+    }
+  }
+}
